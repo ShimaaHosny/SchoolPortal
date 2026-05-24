@@ -1,0 +1,29 @@
+﻿@model GradesApp.Models.GradeViewModel
+
+@{
+    ViewData["Title"] = "Delete Grade";
+}
+
+<h2 class="text-danger">Remove Grade Record</h2>
+<div class="alert alert-danger my-3">
+    <strong>Danger Zone!</strong> Confirm deletion of this grade record?
+</div>
+
+<div class="card p-3 bg-light">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Student Associated:</dt>
+        <dd class="col-sm-8 text-danger fw-bold">@Model.StudentFullName</dd>
+        
+        <dt class="col-sm-4">Course Name:</dt>
+        <dd class="col-sm-8">@Model.CourseName</dd>
+        
+        <dt class="col-sm-4">Final Score Given:</dt>
+        <dd class="col-sm-8">@Model.Score</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" class="mt-4">
+    <input type="hidden" asp-for="GradeId" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>

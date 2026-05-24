@@ -1,0 +1,26 @@
+﻿@model SchoolPortal.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<h2 class="text-danger">Delete Student Record</h2>
+<div class="alert alert-danger my-3">
+    <strong>Warning!</strong> Are you sure you want to permanently delete this student record? This action cannot be undone.
+</div>
+
+<div class="card p-3 bg-light">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Full Name:</dt>
+        <dd class="col-sm-9">@Model.FirstName @Model.LastName</dd>
+        
+        <dt class="col-sm-3">Email Address:</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" class="mt-4">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>

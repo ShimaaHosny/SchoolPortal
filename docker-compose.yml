@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # 1. سيرفر قاعدة البيانات المشترك
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_container
+    # اختبار الجاهزية الذكي والسريع عبر بورت السيرفر مباشرة
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c '</dev/tcp/localhost/1433' || exit 1"]
+      interval: 8s
+      timeout: 4s
+      retries: 12  # يعطي السيرفر مهلة كافية جداً تقترب من دقيقتين لإنهاء التحديثات الداخلية
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=P@$$vv0rd@Pass123 
+    ports:
+      - "1433:1433" 
+    volumes:
+      - sql_data:/var/opt/mssql 
+    networks:
+      - school_network
+
+  # 2. تطبيق إدارة الطلاب (Service A)
+  students-mvc:
+    build:
+      context: ./StudentsApp
+      dockerfile: Dockerfile
+    container_name: students_mvc_container
+    ports:
+      - "5001:8080" 
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=SchoolPortal_StudentsDb;User Id=sa;Password=P@$$vv0rd@Pass123;TrustServerCertificate=True;Encrypt=False;
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - school_network
+
+  # 3. تطبيق إدارة الدرجات (Service B)
+  grades-mvc:
+    build:
+      context: ./GradesApp
+      dockerfile: Dockerfile
+    container_name: grades_mvc_container
+    ports:
+      - "5002:8080" 
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=SchoolPortal_GradesDb;User Id=sa;Password=P@$$vv0rd@Pass123;TrustServerCertificate=True;Encrypt=False;
+      - StudentsServiceSettings__BaseUrl=http://students-mvc:8080
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - school_network
+
+volumes:
+  sql_data:
+
+networks:
+  school_network:
+    driver: bridge

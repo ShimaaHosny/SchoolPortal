@@ -1,0 +1,31 @@
+﻿@model GradesApp.Models.GradeViewModel
+
+@{
+    ViewData["Title"] = "Grade Details";
+}
+
+<h2>Grade Information Details</h2>
+<hr />
+<div class="card p-4 shadow-sm bg-light">
+    <dl class="row mb-0">
+        <dt class="col-sm-3 fw-bold">Student Name</dt>
+        <dd class="col-sm-9 text-primary fw-bold">@Model.StudentFullName</dd>
+
+        <dt class="col-sm-3 fw-bold">Course Title</dt>
+        <dd class="col-sm-9">@Model.CourseName</dd>
+
+        <dt class="col-sm-3 fw-bold">Score Accomplished</dt>
+        <dd class="col-sm-9">@Model.Score / 100</dd>
+
+        <dt class="col-sm-3 fw-bold">Date Logged</dt>
+        <dd class="col-sm-9">@Model.GradeDate.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3 fw-bold">Teacher Notes</dt>
+        <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Notes) ? "No notes added." : Model.Notes)</dd>
+    </dl>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.GradeId" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back to Dashboard</a>
+</div>

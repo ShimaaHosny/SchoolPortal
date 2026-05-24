@@ -1,0 +1,59 @@
+﻿@model GradesApp.Models.Grade
+
+@{
+    ViewData["Title"] = "Edit Grade";
+}
+
+<h2>Edit Grade Record</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="StudentId" class="control-label fw-bold"></label>
+                @if (ViewBag.StudentsList != null)
+                {
+                    <select asp-for="StudentId" class="form-select" asp-items="ViewBag.StudentsList"></select>
+                }
+                else
+                {
+                    <input asp-for="StudentId" class="form-control" readonly />
+                    <small class="text-muted text-danger">Students API is down. Keeping existing numeric ID.</small>
+                }
+                <span asp-validation-for="StudentId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CourseName" class="control-label fw-bold"></label>
+                <input asp-for="CourseName" class="form-control" />
+                <span asp-validation-for="CourseName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Score" class="control-label fw-bold"></label>
+                <input asp-for="Score" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Score" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="GradeDate" class="control-label fw-bold"></label>
+                <input asp-for="GradeDate" type="date" class="form-control" />
+                <span asp-validation-for="GradeDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Notes" class="control-label fw-bold"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
